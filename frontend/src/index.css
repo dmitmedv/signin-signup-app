@@ -1,0 +1,219 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Auth pages ── */
+
+.auth-card {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.auth-card h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #e94560;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.field input {
+  background: #0f3460;
+  border: 1px solid #2d4a7a;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: #e0e0e0;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #e94560;
+}
+
+.error {
+  color: #fc8181;
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.auth-card button[type='submit'] {
+  width: 100%;
+  padding: 0.75rem;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.auth-card button[type='submit']:hover:not(:disabled) {
+  background: #c73652;
+}
+
+.auth-card button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: #a0aec0;
+}
+
+.switch-link a {
+  color: #e94560;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* ── Calculator page ── */
+
+.calc-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 1.5rem 1rem;
+  gap: 1.5rem;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-email {
+  font-size: 0.9rem;
+  color: #a0aec0;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #e94560;
+  color: #e94560;
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.logout-btn:hover {
+  background: #e94560;
+  color: #fff;
+}
+
+/* ── Calculator widget ── */
+
+.calculator {
+  background: #16213e;
+  border-radius: 16px;
+  padding: 1.25rem;
+  width: 320px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.calc-display {
+  background: #0f3460;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  text-align: right;
+  font-size: 2rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 1rem;
+  min-height: 3.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.calc-grid button {
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 1rem 0;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.calc-grid button:active {
+  transform: scale(0.95);
+}
+
+.calc-grid button:hover {
+  filter: brightness(1.15);
+}
+
+.btn-num {
+  background: #1a3a6e;
+  color: #e0e0e0;
+}
+
+.btn-fn {
+  background: #2d4a7a;
+  color: #e0e0e0;
+}
+
+.btn-op {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 1.4rem;
+}
+
+.btn-equals {
+  background: #c73652;
+}
