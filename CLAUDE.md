@@ -6,7 +6,7 @@ Full-stack web app with JWT authentication and a post-login calculator.
 
 | Layer    | Tech                                      |
 |----------|-------------------------------------------|
-| Backend  | Node.js · Express · TypeScript · bcryptjs · jsonwebtoken |
+| Backend  | Node.js · Express · TypeScript · bcryptjs · jsonwebtoken · better-sqlite3 |
 | Frontend | React 18 · TypeScript · Vite · React Router v6 |
 
 ## Project layout
@@ -16,9 +16,12 @@ signin-signup-app/
 ├── backend/
 │   ├── src/
 │   │   ├── index.ts              # Express app entry, CORS, routes
+│   │   ├── db.ts                 # SQLite connection, table init, prepared statements
 │   │   ├── middleware/auth.ts    # JWT verify middleware + signToken helper
 │   │   ├── routes/auth.ts        # POST /signup, POST /signin, GET /me
-│   │   └── types/index.ts        # User, JwtPayload, Express augmentation
+│   │   └── types/index.ts        # JwtPayload, Express augmentation
+│   ├── data/
+│   │   └── app.db                # SQLite database file (persisted)
 │   ├── package.json
 │   └── tsconfig.json
 └── frontend/
@@ -93,5 +96,5 @@ cd frontend && npm run build  # outputs to frontend/dist/
 
 ## Notes
 
-- Users are stored in-memory (a `Map`). Restarting the backend clears all accounts. Replace with a real database for any persistent deployment.
+- User data is persisted in `backend/data/app.db` (SQLite). The file is created automatically on first run and survives restarts.
 - The Vite dev server proxies `/api/*` to `http://localhost:3001`, so no CORS issues during development.

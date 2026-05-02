@@ -1,13 +1,9 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import { v4 as uuidv4 } from 'crypto';
-import { User } from '../types';
+import { stmts } from '../db';
 import { signToken, authenticateToken } from '../middleware/auth';
 
 const router = Router();
-
-// In-memory store — replace with a real DB in production
-const users = new Map<string, User>();
 
 router.post('/signup', async (req: Request, res: Response): Promise<void> => {
   const { email, password } = req.body;
@@ -22,16 +18,14 @@ router.post('/signup', async (req: Request, res: Response): Promise<void> => {
     return;
   }
 
-  const existing = [...users.values()].find(u => u.email === email);
-  if (existing) {
+  if (stmts.findByEmail.get(email)) {
     res.status(409).json({ message: 'Email already registered' });
     return;
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
   const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const user: User = { id, email, passwordHash };
-  users.set(id, user);
+  stmts.insert.run(id, email, passwordHash);
 
   const token = signToken({ userId: id, email });
   res.status(201).json({ token, email });
@@ -45,13 +39,13 @@ router.post('/signin', async (req: Request, res: Response): Promise<void> => {
     return;
   }
 
-  const user = [...users.values()].find(u => u.email === email);
+  const user = stmts.findByEmail.get(email);
   if (!user) {
     res.status(401).json({ message: 'Invalid email or password' });
     return;
   }
 
-  const valid = await bcrypt.compare(password, user.passwordHash);
+  const valid = await bcrypt.compare(password, user.password_hash);
   if (!valid) {
     res.status(401).json({ message: 'Invalid email or password' });
     return;
